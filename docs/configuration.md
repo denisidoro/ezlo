@@ -2,6 +2,8 @@
 
 ezlo works without configuration. To change its behavior, create `$XDG_CONFIG_HOME/ezlo/config.toml` (default `~/.config/ezlo/config.toml`). Every key below is optional and shown with its default.
 
+The background daemon reads this file once, when it starts, and all your shells share it. After changing the config, opening a new terminal is therefore not enough: type `ezlo ` and you will see a completion `Restart the background daemon` or copy the full command: `ezlo daemon --stop; ezlo daemon --detach`. The next keystroke in any shell starts a new daemon with the new settings.
+
 ```toml
 [sources]                     # where candidates come from
 enabled = ["user", "bundled", "native", "generated"]
